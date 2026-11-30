@@ -20,6 +20,7 @@ concurrency:
 jobs:
     linux:
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         steps:
         - uses: actions/checkout@v7
         - id: jdk11
@@ -86,6 +87,7 @@ jobs:
                   { os: macos-latest,   host_arch: aarch64, target_arch: aarch64 }
                 ]
         runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
         steps:
         - uses: actions/checkout@v7
         - id: jdk11
@@ -141,6 +143,7 @@ jobs:
 
     windows:
         runs-on: windows-latest
+        timeout-minutes: 30
         defaults:
             run:
                 shell: msys2 {0}
@@ -199,6 +202,7 @@ jobs:
         # FFM path. It builds on 11, ships no versioned classes, and is also the
         # only job left that compiles the project from source on a JDK below 22.
         runs-on: windows-latest
+        timeout-minutes: 30
         defaults:
             run:
                 shell: msys2 {0}
@@ -242,6 +246,7 @@ jobs:
         # the compiler is clang/lld rather than gcc/ld; build.sbt adjusts the link
         # flags for it (see the Windows branch of jniGccFlags).
         runs-on: windows-11-arm
+        timeout-minutes: 30
         defaults:
             run:
                 shell: msys2 {0}
@@ -300,6 +305,7 @@ jobs:
 
     android:
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         steps:
         - uses: actions/checkout@v7
         - uses: actions/setup-java@v5
